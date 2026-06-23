@@ -10,7 +10,8 @@ const AddBooking = () => {
 
   let handleSubmit = (e) => {
     e.preventDefault();
-    axios.post("http://localhost:9000/add", { name, event, time, phone })
+    const API_URL = import.meta.env.VITE_API_URL || "https://events-be-4bra.onrender.com";
+    axios.post(`${API_URL}/add`, { name, event, time, phone })
       .then(() => {
         alert("Booking successful!");
         setName("");

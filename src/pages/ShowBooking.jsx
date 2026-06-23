@@ -3,6 +3,7 @@ import axios from "axios";
 import "./ShowBooking.css";
 
 const ShowBooking = () => {
+  const API_URL = import.meta.env.VITE_API_URL || "https://events-be-4bra.onrender.com";
   const [bookings, setBookings] = useState([]);
 
   const [showModal, setShowModal] = useState(false);
@@ -14,7 +15,7 @@ const ShowBooking = () => {
 
   const fetchBookings = () => {
     axios
-      .get("http://localhost:9000/get")
+      .get(`${API_URL}/get`)
       .then((res) => setBookings(res.data))
       .catch((err) => console.error("Error fetching bookings:", err));
   };
@@ -29,7 +30,7 @@ const ShowBooking = () => {
 
   const handleDelete = (id) => {
     axios
-      .delete(`http://localhost:9000/delete/${id}`)
+      .delete(`${API_URL}/delete/${id}`)
       .then(() => setBookings(bookings.filter((b) => b._id !== id)))
       .catch((err) => console.error("Error deleting:", err));
   };
@@ -50,7 +51,7 @@ const ShowBooking = () => {
   const handleUpdateSubmit = (e) => {
     e.preventDefault();
     axios
-      .put(`http://localhost:9000/update/${selectedId}`, { name, event, time, phone })
+      .put(`${API_URL}/update/${selectedId}`, { name, event, time, phone })
       .then(() => {
         fetchBookings();
         closeModal();
